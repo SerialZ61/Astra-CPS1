@@ -138,4 +138,4 @@ Azahar a démarré le 3DSX en configuration Old 3DS. Un scénario tactile a ouve
 
 ## v0.7 — écran inférieur et version menu HOME
 
-La préférence commune Statistiques ou Noir possède son propre fichier sur la SD. Un toucher sur le noir réveille les commandes et la partie continue. Le 3DSX principal et le CIA facultatif partagent les ROMs et les profils. Azahar a servi à tester le réveil et le titre installé. Les 1 900 trames de Final Fight correspondent à la v0.6b pour la vidéo, le son stéréo, la RAM de travail et l’état 68000 suivi. [Essais sur Old 3DS](docs/v0.7-checklist.md)
+La préférence commune Statistiques ou Noir possède son propre fichier sur la SD. Un toucher sur le noir réveille les commandes et la partie continue. Le 3DSX principal et le CIA facultatif partagent les ROMs et les profils. SerialZ a confirmé le fonctionnement du mode Noir du 3DSX sur sa Old 3DS. Azahar a servi à tester le réveil et le CIA installé. Le premier essai du CIA sur console reste à confirmer. Les 1 900 trames de Final Fight correspondent à la v0.6b pour la vidéo, le son stéréo, la RAM de travail et l’état 68000 suivi. [Essais sur Old 3DS](docs/v0.7-checklist.md)

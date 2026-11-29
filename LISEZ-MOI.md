@@ -1,12 +1,12 @@
 # Astra CPS1 pour Old Nintendo 3DS
 
-**[Télécharger la v0.6b — français / anglais](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.6b/Astra-CPS1-v0.6b-public.zip)** · **[Télécharger le ZIP public v0.6a](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.6a/Astra-CPS1-v0.6a-public.zip)** · [Toutes les versions](https://github.com/SerialZ61/Astra-CPS1/releases) · [English](README.md)
+**[Télécharger la v0.7 · ZIP pour la SD](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/Astra-CPS1-v0.7-public.zip)** · [Mise à jour 3DSX](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/AstraCPS1.3dsx) · [CIA facultatif · essai sur console en attente](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/AstraCPS1.cia) · [Toutes les versions](https://github.com/SerialZ61/Astra-CPS1/releases) · [English](README.md)
 
 Ce homebrew permet de jouer aux jeux d’arcade CPS1 sur la première génération de Nintendo 3DS. La v0.6a est la version de référence essayée sur la console de SerialZ. L’archive regroupe le programme, le code source correspondant, les notices et le journal du développement.
 
 ## Installer sur la carte SD
 
-1. Décompresser le dossier `3ds` à la racine de la carte SD.
+1. À la première installation, décompresser le dossier `3ds` à la racine de la SD. Pour une mise à jour, remplacer le fichier `/3ds/AstraCPS1/AstraCPS1.3dsx` par celui de la v0.7.
 2. Placer ses propres ZIP arcade dans `/3ds/AstraCPS1/roms/`. Pour un jeu dont les puces sont réparties dans plusieurs ZIP, placer le parent et le clone dans le même dossier.
 3. Ouvrir **Astra CPS1** dans le Homebrew Launcher. Un seul ZIP démarre directement. S’il y en a plusieurs, choisir le jeu au stylet ou avec la croix et A.
 4. SELECT insère une pièce. START commence la partie. **RÉGLER** donne accès aux touches et aux DIP. SELECT + START revient à la liste. L + R + START quitte l’application.
@@ -19,7 +19,7 @@ Ce homebrew permet de jouer aux jeux d’arcade CPS1 sur la première générati
 
 **Écran inférieur en jeu (v0.7)** — Ouvrir **RÉGLER → Écran inférieur en jeu → Statistiques / Noir**, puis **Reprendre le jeu**. Statistiques est le choix initial. En mode Noir, la partie continue et le rétroéclairage reste allumé. Le premier toucher, où qu’il tombe, fait apparaître les commandes. Lever le stylet et toucher à nouveau pour agir. **Masquer les commandes** remet le bas au noir. Le choix est enregistré pour tous les jeux.
 
-**Version menu HOME** — Installer le fichier séparé `AstraCPS1.cia` avec son installateur habituel. Ce titre et le 3DSX partagent les ZIP dans `/3ds/AstraCPS1/roms/` et les réglages dans `/3ds/AstraCPS1/config/`. Le 3DSX reste la version principale. Le CIA a été installé et lancé dans Azahar. [Essais v0.7 et checklist Old 3DS](docs/v0.7-checklist.md)
+**Version menu HOME** — Copier `AstraCPS1.cia` dans `/cias/` sur la SD. Sur la console, ouvrir **FBI → SD → cias → AstraCPS1.cia → Install CIA**, puis revenir au menu HOME. Ce titre et le 3DSX partagent les ZIP dans `/3ds/AstraCPS1/roms/` et les réglages dans `/3ds/AstraCPS1/config/`. Le 3DSX reste la version principale. SerialZ a confirmé le mode Noir du 3DSX sur sa Old 3DS. Le CIA a été installé dans Azahar et y a lancé Final Fight. Son premier essai sur Old 3DS reste à confirmer. [Essais v0.7 et checklist Old 3DS](docs/v0.7-checklist.md)
 
 ## Choisir la langue
 

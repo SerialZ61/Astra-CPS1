@@ -2,11 +2,11 @@
 
 A native Capcom Play System 1 arcade emulator for the **original Nintendo 3DS**, distributed as a Homebrew Launcher application. The top screen shows the game. The touch screen handles the ROM library, controls, arcade DIP switches, frame pacing, sound and performance counters.
 
-**[Download v0.6b — English / Français](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.6b/Astra-CPS1-v0.6b-public.zip)** · **[Download the v0.6a forum ZIP](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.6a/Astra-CPS1-v0.6a-public.zip)** · [All releases](https://github.com/SerialZ61/Astra-CPS1/releases) · [Français](LISEZ-MOI.md)
+**[Download v0.7 · SD-ready ZIP](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/Astra-CPS1-v0.7-public.zip)** · [3DSX update](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/AstraCPS1.3dsx) · [Optional CIA · hardware test pending](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/AstraCPS1.cia) · [All releases](https://github.com/SerialZ61/Astra-CPS1/releases) · [Français](LISEZ-MOI.md)
 
 ## Install and play
 
-1. Extract the `3ds` folder from the public release ZIP onto the root of your SD card.
+1. For a first install, extract the `3ds` folder from the release ZIP to the root of your SD card. To update, replace `/3ds/AstraCPS1/AstraCPS1.3dsx` with the v0.7 file.
 2. Put your own CPS1 ZIP files in `/3ds/AstraCPS1/roms/`. Leave them compressed. For a split clone, put its parent ZIP beside it.
 3. Launch **Astra CPS1** from the Homebrew Launcher. One ZIP starts automatically. With several ZIPs, use the D-pad and A or the touch screen.
 4. SELECT inserts a coin. START starts the game. Open **CONFIG / RÉGLER** to remap the buttons and set the cabinet's DIP switches. Settings are saved per set. SELECT + START returns to the library. L + R + START exits.
@@ -15,7 +15,7 @@ A native Capcom Play System 1 arcade emulator for the **original Nintendo 3DS**,
 
 **Lower screen (v0.7).** Choose **CONFIG → In-game lower screen → Statistics / Black**, then **Resume game**. Statistics is the default. Black keeps the backlight on and the game running. Your first touch anywhere shows the controls. Lift the stylus and tap again to use a button. Tap **HIDE CONTROLS** to return to black. This choice applies to every game and is saved on the SD.
 
-**Optional HOME Menu edition.** Install the separate `AstraCPS1.cia` with your usual CIA installer. Both editions use `/3ds/AstraCPS1/roms/` and `/3ds/AstraCPS1/config/`. The primary build is the Homebrew Launcher 3DSX. The CIA has been installed and launched in Azahar. [Old 3DS checklist and v0.7 test results](docs/v0.7-checklist.md)
+**Optional HOME Menu edition.** Copy `AstraCPS1.cia` to `/cias/` on the SD. On the console, open **FBI → SD → cias → AstraCPS1.cia → Install CIA**, then return to HOME. Both editions use `/3ds/AstraCPS1/roms/` and `/3ds/AstraCPS1/config/`. The primary build is the Homebrew Launcher 3DSX. SerialZ confirmed the black lower-screen mode with the 3DSX on an original 3DS. The CIA was installed in Azahar and ran Final Fight there. Its first physical Old 3DS test is pending. [Old 3DS checklist and v0.7 test results](docs/v0.7-checklist.md)
 
 **Choosing a language.** In the library press **Y** or tap **Francais / English**. During play, open **CONFIG / RÉGLER** and select **Language / Langue**. The selection is saved on the SD and works even when a single ROM starts automatically. A French system starts in French. Other system languages start in English. Cabinet games retain the language of their ROM revision.
 
