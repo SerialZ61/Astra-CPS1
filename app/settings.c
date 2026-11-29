@@ -230,17 +230,43 @@ void settings_language(void)
     while (!language_save(selected == 1)) if (!save_problem()) return;
 }
 
+static bool black_screen;
+
+void settings_load_screen(void)
+{
+    uint8_t value = 0;
+    black_screen = profile_read("interface", "screen", &value, sizeof(value)) && value == 1;
+}
+
+bool settings_black_screen(void) { return black_screen; }
+
+static void edit_screen(void)
+{
+    const Text fr[] = {"Statistiques", "Noir"};
+    const Text en[] = {"Statistics", "Black"};
+    int choice = pick(ui_text("ECRAN INFERIEUR EN JEU", "IN-GAME LOWER SCREEN"),
+                      ui_text("Applique a tous les jeux.", "Applies to all games."),
+                      ui_english ? en : fr, 2, black_screen, false,
+                      ui_text("Toucher le noir revele les commandes.", "Tap the black screen to show controls."));
+    if (choice < 0 || choice == (int)black_screen) return;
+    uint8_t value = choice;
+    while (!profile_write("interface", "screen", &value, sizeof(value)))
+        if (!save_problem()) return;
+    black_screen = value != 0;
+}
+
 bool settings_edit(int game, Bindings *bindings)
 {
-    const Text fr[] = {"Touches du joueur", "DIP switches de la borne", "Langue / Language", "Reprendre le jeu"};
-    const Text en[] = {"Player controls", "Cabinet DIP switches", "Language / Langue", "Resume game"};
+    const Text fr[] = {"Touches du joueur", "DIP switches de la borne", "Langue / Language", "Ecran inferieur en jeu", "Reprendre le jeu"};
+    const Text en[] = {"Player controls", "Cabinet DIP switches", "Language / Langue", "In-game lower screen", "Resume game"};
     int row = 0;
     while (aptMainLoop()) {
-        row = pick(ui_text("REGLAGES DU JEU", "GAME SETTINGS"), cps1_game_title(game), ui_english ? en : fr, 4, row, false,
-                   ui_text("Les reglages sont propres a ce jeu.", "Controls and DIP switches are per game."));
+        row = pick(ui_text("REGLAGES DU JEU", "GAME SETTINGS"), cps1_game_title(game), ui_english ? en : fr, 5, row, false,
+                   ui_text("Touches et DIP propres a ce jeu.", "Controls and DIP switches are per game."));
         if (row == 0) edit_buttons(game, bindings);
         else if (row == 1) { if (edit_dips(game)) return true; }
         else if (row == 2) settings_language();
+        else if (row == 3) edit_screen();
         else break;
     }
     return false;

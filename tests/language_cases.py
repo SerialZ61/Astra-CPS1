@@ -90,12 +90,45 @@ def check(elf, folder):
     print("Library button/touch, in-game menu, button labels, persistence, cancellation and failed save passed.")
 
 
+def check_screen(elf, folder):
+    core = MenuCore(elf, folder, system=1)
+    bindings = STR + 512
+    core.call("language_load")
+    core.call("settings_load_screen")
+    core.call("bindings_defaults", bindings, 2)
+    assert not core.call("settings_black_screen")
+    enter = [DOWN, DOWN, DOWN, A]
+    core.menu("settings_edit", enter + [DOWN, B, B], 0, bindings)
+    assert not core.call("settings_black_screen")
+    core.menu("settings_edit", enter + [DOWN, A, B], 0, bindings)
+    assert core.call("settings_black_screen")
+
+    restarted = MenuCore(elf, folder, system=2)
+    restarted.call("language_load")
+    restarted.call("settings_load_screen")
+    assert not restarted.english and restarted.call("settings_black_screen")
+    # Save a different language, then attempt a failed change back to Statistics.
+    assert restarted.call("language_save", 1)
+    restarted.fail_flush = True
+    up = 1 << 6
+    restarted.menu("settings_edit", enter + [up, A, B, B], 0, bindings)
+    restarted.call("settings_load_screen")
+    assert restarted.call("settings_black_screen") and restarted.english
+    restarted.fail_flush = False
+    restarted.menu("settings_edit", enter + [up, A, B], 0, bindings)
+    restarted.call("settings_load_screen")
+    assert not restarted.call("settings_black_screen") and restarted.english
+    print("Lower screen default, cancel, both saved modes, failed write and independent language passed.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("elf", type=Path)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         check(args.elf, Path(temp))
+    with tempfile.TemporaryDirectory() as temp:
+        check_screen(args.elf, Path(temp))
     with tempfile.TemporaryDirectory() as temp:
         for system, expected in [(0, 1), (1, 1), (2, 0), (5, 1)]:
             core = MenuCore(args.elf, Path(temp), system)

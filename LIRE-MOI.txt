@@ -1,4 +1,4 @@
-﻿ASTRA CPS1 v0.6b pour Old 3DS
+﻿ASTRA CPS1 v0.7 pour Old 3DS
 
 Langue des menus
 
@@ -25,6 +25,18 @@ touche son nom puis LANCER. Gauche et droite changent de page. X relit la
 liste. B quitte le lanceur. Si un ZIP est incomplet, A ou B ramène au menu.
 Pour un set scindé, place le ZIP du clone et le ZIP parent dans le même
 dossier. L’identification vérifie les tailles et les CRC des puces.
+
+Écran inférieur et version HOME
+
+En partie, ouvre RÉGLER → Écran inférieur en jeu et choisis Statistiques
+(valeur initiale) ou Noir. Reprends le jeu. En mode Noir, le premier
+toucher affiche les commandes. Lève le stylet et touche de nouveau pour
+agir. « Masquer les commandes » remet le bas au noir. Ce choix est commun
+à tous les jeux. Le rétroéclairage reste allumé.
+
+Le CIA facultatif pour le menu HOME utilise les mêmes dossiers roms/ et
+config/ que le 3DSX. Les essais à faire sur Old 3DS sont détaillés dans
+docs/v0.7-checklist.md.
 
 Pendant le jeu
 

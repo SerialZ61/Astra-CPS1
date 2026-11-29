@@ -15,6 +15,7 @@ static int16_t pcm[CPS1_MAX_SAMPLES * 2];
 static const char *const modes[] = { "Auto", "30 i/s", "1 sur 2", "Toutes" };
 static const char *const modes_en[] = { "Auto", "30 fps", "1 in 2", "All" };
 static bool native;
+static bool controls_hidden;
 static bool continuous = true;
 static enum cabinet_view view, preferred_portrait = VIEW_PORTRAIT;
 static enum video_mode mode = VIDEO_AUTO;
@@ -28,7 +29,7 @@ static void apt_event(APT_HookType event, void *unused)
 
 static void status_layout(int game, const Bindings *bindings)
 {
-    printf("\x1b[2J\x1b[1;1H\x1b[1;36mASTRA CPS1\x1b[0m  /  OLD 3DS   v0.6b\n");
+    printf("\x1b[2J\x1b[1;1H\x1b[1;36mASTRA CPS1\x1b[0m  /  OLD 3DS   v0.7\n");
     printf("%.38s\n\n", cps1_game_title(game));
     int actions = cps1_game_buttons(game);
     bool ffight = !strncmp(cps1_game_id(game), "ffight", 6);
@@ -45,23 +46,38 @@ static void status_layout(int game, const Bindings *bindings)
 
 static void show_mode(bool paused, bool audio)
 {
+    if (controls_hidden) return;
     printf(ui_text("\x1b[12;1HCadence %-9s    Vue %-10s", "\x1b[12;1HPacing %-9s    View %-10s"), (ui_english ? modes_en : modes)[mode], view == VIEW_PORTRAIT ? "Portrait" : view == VIEW_DPAD_TOP ? ui_text("Croix haut", "D-pad top") : view == VIEW_DPAD_BOTTOM ? ui_text("Croix bas", "D-pad down") : native ? "384 x 224" : "4:3 arcade");
     printf(ui_text("\x1b[13;1H%-9s  Ecran %s   %s     ", "\x1b[13;1H%-9s  Screen %s   %s     "), paused ? ui_text("En pause", "Paused") : ui_text("En jeu", "Playing"),
            display_is_accelerated() ? "GPU" : "CPU", audio ? "DSP 22 050 Hz" : ui_text("Sans DSP", "No DSP"));
     printf("\x1b[24;1H%-39s", audio ?
            (continuous ? ui_text("[ SON CONTINU ]  Toucher pour changer", "[ ADAPTIVE AUDIO ]  Tap to change") : ui_text("[ SON ARCADE ]   Toucher pour changer", "[ ARCADE AUDIO ]    Tap to change")) : "");
+    if (settings_black_screen()) printf(ui_text("\x1b[26;1H[ MASQUER LES COMMANDES ]", "\x1b[26;1H[ HIDE CONTROLS ]"));
     printf("\x1b[28;1H\x1b[1;36m%-8s%-8s%-8s%-8s%s\x1b[0m",
            paused ? ui_text("REPRISE", "RESUME") : " PAUSE", ui_text("CADENCE", "PACING"), " FORMAT", ui_text(" REGLER", " CONFIG"), ui_text("  JEUX", "  GAMES"));
     display_flush_console();
 }
 
-enum touch_action { TOUCH_NONE, TOUCH_PAUSE, TOUCH_RATE, TOUCH_FORMAT, TOUCH_SETTINGS, TOUCH_GAMES, TOUCH_AUDIO };
+static void paint_controls(int game, const Bindings *bindings, const char *stats, bool paused, bool audio)
+{
+    if (controls_hidden) {
+        consoleClear();
+        display_flush_console();
+        return;
+    }
+    status_layout(game, bindings);
+    printf("\x1b[16;1H%s", stats);
+    show_mode(paused, audio);
+}
+
+enum touch_action { TOUCH_NONE, TOUCH_PAUSE, TOUCH_RATE, TOUCH_FORMAT, TOUCH_SETTINGS, TOUCH_GAMES, TOUCH_AUDIO, TOUCH_HIDE };
 
 static enum touch_action touch_control(u32 down)
 {
     if (!(down & KEY_TOUCH)) return TOUCH_NONE;
     touchPosition tap;
     hidTouchRead(&tap);
+    if (settings_black_screen() && tap.py >= 200 && tap.py < 216) return TOUCH_HIDE;
     if (tap.py >= 180 && tap.py < 204) return TOUCH_AUDIO;
     return tap.py >= 216 ? (enum touch_action)(TOUCH_PAUSE + tap.px / 64) : TOUCH_NONE;
 }
@@ -85,9 +101,8 @@ static bool play_game(const char *path, bool audio)
     strcpy(last_stats, ui_text("Mesure en cours...", "Measuring..."));
     FramePacer pacer;
     pacing_reset(&pacer, ticks_per_frame);
-    status_layout(game, &bindings);
-    printf("\x1b[16;1H%s", last_stats);
-    show_mode(paused, audio);
+    controls_hidden = settings_black_screen();
+    paint_controls(game, &bindings, last_stats, paused, audio);
     clock_reset = false;
     deadline = window_start = svcGetSystemTick();
 
@@ -97,7 +112,17 @@ static bool play_game(const char *path, bool audio)
         u32 held = hidKeysHeld(), down = hidKeysDown();
         const u32 exit_chord = KEY_L | KEY_R | KEY_START;
         const u32 menu_chord = KEY_SELECT | KEY_START;
-        enum touch_action tap = touch_control(down);
+        enum touch_action tap = TOUCH_NONE;
+        if (controls_hidden && (down & KEY_TOUCH)) {
+            controls_hidden = false;
+            paint_controls(game, &bindings, last_stats, paused, audio);
+        } else {
+            tap = touch_control(down);
+            if (tap == TOUCH_HIDE) {
+                controls_hidden = true;
+                paint_controls(game, &bindings, last_stats, paused, audio);
+            }
+        }
         if ((held & exit_chord) == exit_chord) return false;
         if ((held & menu_chord) == menu_chord || tap == TOUCH_GAMES) return true;
         if (tap == TOUCH_AUDIO && audio) {
@@ -106,9 +131,7 @@ static bool play_game(const char *path, bool audio)
             underruns = sound_underruns();
             drops = sound_drops();
             strcpy(last_stats, ui_text("Mesure en cours...", "Measuring..."));
-            status_layout(game, &bindings);
-            printf("\x1b[16;1H%s", last_stats);
-            show_mode(paused, audio);
+            paint_controls(game, &bindings, last_stats, paused, audio);
         }
 
         if (tap == TOUCH_SETTINGS) {
@@ -119,11 +142,10 @@ static bool play_game(const char *path, bool audio)
                 strcpy(last_stats, ui_text("Mesure en cours...", "Measuring..."));
                 pacing_reset(&pacer, ticks_per_frame);
             }
+            controls_hidden = settings_black_screen();
             if (ui_english != previous_language) strcpy(last_stats, ui_text("Mesure en cours...", "Measuring..."));
             clock_reset = true;
-            status_layout(game, &bindings);
-            printf("\x1b[16;1H%s", last_stats);
-            show_mode(paused, audio);
+            paint_controls(game, &bindings, last_stats, paused, audio);
             continue;
         }
         if (tap == TOUCH_RATE || bindings_pressed(&bindings, BIND_RATE, down)) {
@@ -133,9 +155,7 @@ static bool play_game(const char *path, bool audio)
             underruns = sound_underruns();
             drops = sound_drops();
             strcpy(last_stats, ui_text("Mesure en cours...", "Measuring..."));
-            status_layout(game, &bindings);
-            printf("\x1b[16;1H%s", last_stats);
-            show_mode(paused, audio);
+            paint_controls(game, &bindings, last_stats, paused, audio);
         }
         if (tap == TOUCH_FORMAT || bindings_pressed(&bindings, BIND_FORMAT, down)) {
             if (view == VIEW_HORIZONTAL) native = !native;
@@ -207,8 +227,10 @@ static bool play_game(const char *path, bool audio)
                      (screen_now - screen_start) / seconds, measured_draws / seconds,
                      measured_draws ? drawn_ticks * tick_ms / measured_draws : 0.0f,
                      plain_frames ? plain_ticks * tick_ms / plain_frames : 0.0f, sound_stats);
-            printf("\x1b[16;1H%s", last_stats);
-            display_flush_console();
+            if (!controls_hidden) {
+                printf("\x1b[16;1H%s", last_stats);
+                display_flush_console();
+            }
             screen_start = screen_now;
             window_start = now;
             measured_frames = measured_draws = 0;
@@ -231,6 +253,7 @@ static bool play_game(const char *path, bool audio)
 int main(int argc, char **argv)
 {
     language_load();
+    settings_load_screen();
     display_init();
     RomLibrary library = {0};
     library_scan(&library);

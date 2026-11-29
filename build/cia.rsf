@@ -1,0 +1,20 @@
+BasicInfo:
+  Title: AstraCP1
+  CompanyCode: "00"
+  ProductCode: CTR-P-AC1H
+  ContentType: Application
+TitleInfo:
+  Category: Application
+  UniqueId: 0xCE671
+Option:
+  UseOnSD: true
+  EnableCrypt: false
+  EnableCompress: false
+AccessControlInfo:
+  FileSystemAccess:
+   - DirectSdmc
+   - DirectSdmcWrite
+SystemControlInfo:
+  StackSize: 0x100000
+  SaveDataSize: 0K
+  RemasterVersion: 0

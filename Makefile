@@ -20,8 +20,15 @@ APP_C := app/main.c app/language.c app/display.c app/sound.c app/stretch.c app/p
 OBJECTS := $(addprefix $(OBJ)/,$(addsuffix .o,$(CORE_C) $(CORE_CPP) $(CORE_ASM) engine/ffight_idle.cpp engine/idle_branch.s $(APP_C)))
 OBJECTS += $(DISPLAY_OBJECTS) out/extra/compat.o
 
-.PHONY: all
+.PHONY: all cia
 all: $(APP).3dsx
+
+# makerom is optional for the default Homebrew Launcher build.
+MAKEROM ?= makerom
+cia: $(APP).cia
+
+$(APP).cia: $(APP).elf $(APP).smdh build/cia.rsf
+	"$(MAKEROM)" -f cia -o $@ -rsf build/cia.rsf -desc app:4 -icon $(APP).smdh -elf $<
 
 $(APP).3dsx: $(APP).elf $(APP).smdh
 	$(DEVKITPRO)/tools/bin/3dsxtool $< $@ --smdh=$(APP).smdh

@@ -13,7 +13,15 @@ Ce homebrew permet de jouer aux jeux d’arcade CPS1 sur la première générati
 
 **CADENCE** permet de choisir Auto, 30 i/s, 1 sur 2 ou Toutes. **FORMAT** permet notamment de jouer console tournée à *1941*, avec les directions qui suivent l’écran. Toucher **SON CONTINU** permet de comparer le traitement adaptatif avec le son arcade. [Guide détaillé](LIRE-MOI.txt)
 
-## Choisir la langue en v0.6b
+## Régler les touches et l’écran inférieur
+
+**Touches** — En partie, ouvrir **RÉGLER → Touches du joueur → bouton physique → action du jeu**. Répéter pour les autres boutons, puis toucher **SAUVER** ou appuyer sur **START**. Chaque version de jeu conserve son profil.
+
+**Écran inférieur en jeu (v0.7)** — Ouvrir **RÉGLER → Écran inférieur en jeu → Statistiques / Noir**, puis **Reprendre le jeu**. Statistiques est le choix initial. En mode Noir, la partie continue et le rétroéclairage reste allumé. Le premier toucher, où qu’il tombe, fait apparaître les commandes. Lever le stylet et toucher à nouveau pour agir. **Masquer les commandes** remet le bas au noir. Le choix est enregistré pour tous les jeux.
+
+**Version menu HOME** — Installer le fichier séparé `AstraCPS1.cia` avec son installateur habituel. Ce titre et le 3DSX partagent les ZIP dans `/3ds/AstraCPS1/roms/` et les réglages dans `/3ds/AstraCPS1/config/`. Le 3DSX reste la version principale. Le CIA a été installé et lancé dans Azahar. [Essais v0.7 et checklist Old 3DS](docs/v0.7-checklist.md)
+
+## Choisir la langue
 
 Dans la liste des jeux, appuyer sur **Y** ou toucher **Francais / English**. En partie, ouvrir **RÉGLER / CONFIG**, puis **Langue / Language**. Le choix est mémorisé sur la SD. Au premier lancement, une console réglée en français démarre en français. Les autres démarrent en anglais. La langue du jeu dépend de sa ROM.
 

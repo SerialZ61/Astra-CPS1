@@ -11,7 +11,13 @@ A native Capcom Play System 1 arcade emulator for the **original Nintendo 3DS**,
 3. Launch **Astra CPS1** from the Homebrew Launcher. One ZIP starts automatically. With several ZIPs, use the D-pad and A or the touch screen.
 4. SELECT inserts a coin. START starts the game. Open **CONFIG / RÉGLER** to remap the buttons and set the cabinet's DIP switches. Settings are saved per set. SELECT + START returns to the library. L + R + START exits.
 
-**Choosing a language in v0.6b.** In the library press **Y** or tap **Francais / English**. During play, open **CONFIG / RÉGLER** and select **Language / Langue**. The selection is saved on the SD and works even when a single ROM starts automatically. A French system starts in French. Other system languages start in English. Cabinet games retain the language of their ROM revision.
+**Remap buttons** in **CONFIG → Player controls → physical button → game action**. Repeat for other buttons, then tap **SAVE** or press **START**. Each ROM set has its own profile.
+
+**Lower screen (v0.7).** Choose **CONFIG → In-game lower screen → Statistics / Black**, then **Resume game**. Statistics is the default. Black keeps the backlight on and the game running. Your first touch anywhere shows the controls. Lift the stylus and tap again to use a button. Tap **HIDE CONTROLS** to return to black. This choice applies to every game and is saved on the SD.
+
+**Optional HOME Menu edition.** Install the separate `AstraCPS1.cia` with your usual CIA installer. Both editions use `/3ds/AstraCPS1/roms/` and `/3ds/AstraCPS1/config/`. The primary build is the Homebrew Launcher 3DSX. The CIA has been installed and launched in Azahar. [Old 3DS checklist and v0.7 test results](docs/v0.7-checklist.md)
+
+**Choosing a language.** In the library press **Y** or tap **Francais / English**. During play, open **CONFIG / RÉGLER** and select **Language / Langue**. The selection is saved on the SD and works even when a single ROM starts automatically. A French system starts in French. Other system languages start in English. Cabinet games retain the language of their ROM revision.
 
 The original v0.6a interface is in French. **CADENCE** cycles through automatic pacing, a wall-clock target of 29.8 displayed frames/s, every other arcade frame, and every frame. **FORMAT** changes the aspect ratio. For vertical games it also rotates the controls and the picture together. Tap **SON CONTINU** to switch between adaptive and original audio. [English controls and troubleshooting](docs/GUIDE.en.md)
 
@@ -21,7 +27,7 @@ The v0.6a test run booted 136 archives for 420 emulated frames each. The catalog
 
 ## Source and build
 
-Install devkitPro's 3DS toolchain with devkitARM, libctru, citro3d, picasso, 3DS zlib, `smdhtool` and `3dsxtool`. Run `make -j4` in the devkitPro shell at the repository root. Windows users can run `.\build.ps1` in PowerShell. The executable and the unstripped ELF appear in `out/`.
+Install devkitPro's 3DS toolchain with devkitARM, libctru, citro3d, picasso, 3DS zlib, `smdhtool` and `3dsxtool`. Run `make -j4` in the devkitPro shell at the repository root. Windows users can run `.\build.ps1` in PowerShell. The executable and the unstripped ELF appear in `out/`. To build the optional CIA, run `make cia` with makerom on the PATH or set `MAKEROM` to its executable.
 
 | Directory | What you will find |
 |---|---|

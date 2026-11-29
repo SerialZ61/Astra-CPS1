@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = "3ds/AstraCPS1/"
 SOURCE_TYPES = {".c", ".cpp", ".h", ".s", ".inc", ".mk", ".pica", ".py",
                 ".ps1", ".md", ".txt", ".json", ".csv", ".log"}
-SPECIAL = {"Makefile", ".gitattributes", ".gitignore", "assets/icon.png"}
+SPECIAL = {"Makefile", ".gitattributes", ".gitignore", "assets/icon.png", "build/cia.rsf"}
 FROZEN = "eea2c3f7c971c60e6fea763245d6ff17f85fd7f0c32e5c52fdf19b62f55ea31b"
 
 

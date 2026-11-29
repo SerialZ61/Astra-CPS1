@@ -6,3 +6,6 @@ void settings_load_dips(int game);
 bool settings_edit(int game, Bindings *bindings);
 
 void settings_language(void);
+
+void settings_load_screen(void);
+bool settings_black_screen(void);
