@@ -3,6 +3,7 @@ BasicInfo:
   CompanyCode: "00"
   ProductCode: CTR-P-AC1H
   ContentType: Application
+  Logo: Homebrew
 TitleInfo:
   Category: Application
   UniqueId: 0xCE671

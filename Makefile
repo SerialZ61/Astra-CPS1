@@ -28,7 +28,7 @@ MAKEROM ?= makerom
 cia: $(APP).cia
 
 $(APP).cia: $(APP).elf $(APP).smdh build/cia.rsf
-	"$(MAKEROM)" -f cia -o $@ -rsf build/cia.rsf -desc app:4 -icon $(APP).smdh -elf $<
+	"$(MAKEROM)" -f cia -o $@ -rsf build/cia.rsf -desc app:4 -exefslogo -micro 1 -icon $(APP).smdh -elf $<
 
 $(APP).3dsx: $(APP).elf $(APP).smdh
 	$(DEVKITPRO)/tools/bin/3dsxtool $< $@ --smdh=$(APP).smdh
