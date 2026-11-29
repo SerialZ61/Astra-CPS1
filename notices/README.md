@@ -13,3 +13,5 @@
 | 3DS runtime, graphics and tools | devkitPro and homebrew contributors ([libctru](libctru.txt), [citro3d](citro3d.txt), [picasso](picasso.txt)) |
 
 The bundled source files retain author and component-specific notices. The release history identifies the upstream revisions and the port's changes. Les textes originaux font référence. Les guides français et anglais en expliquent la provenance.
+
+The HOME Menu banner uses the model from [bannertool](https://github.com/carstene1ns/3ds-bannertool), originally by Steveice10. [MIT licence](bannertool.txt)

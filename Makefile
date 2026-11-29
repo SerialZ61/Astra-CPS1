@@ -25,10 +25,15 @@ all: $(APP).3dsx
 
 # makerom is optional for the default Homebrew Launcher build.
 MAKEROM ?= makerom
+BANNERTOOL ?= bannertool
 cia: $(APP).cia
 
-$(APP).cia: $(APP).elf $(APP).smdh build/cia.rsf
-	"$(MAKEROM)" -f cia -o $@ -rsf build/cia.rsf -desc app:4 -exefslogo -micro 1 -icon $(APP).smdh -elf $<
+$(APP).bnr: assets/banner.png assets/silence.wav
+	@mkdir -p $(@D)
+	"$(BANNERTOOL)" makebanner -i $< -a assets/silence.wav -o $@
+
+$(APP).cia: $(APP).elf $(APP).smdh $(APP).bnr build/cia.rsf
+	"$(MAKEROM)" -f cia -o $@ -rsf build/cia.rsf -desc app:4 -exefslogo -micro 2 -banner $(APP).bnr -icon $(APP).smdh -elf $<
 
 $(APP).3dsx: $(APP).elf $(APP).smdh
 	$(DEVKITPRO)/tools/bin/3dsxtool $< $@ --smdh=$(APP).smdh

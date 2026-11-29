@@ -2,7 +2,9 @@
 
 A native Capcom Play System 1 arcade emulator for the **original Nintendo 3DS**, distributed as a Homebrew Launcher application. The top screen shows the game. The touch screen handles the ROM library, controls, arcade DIP switches, frame pacing, sound and performance counters.
 
-**[Download v0.7 · SD-ready ZIP](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/Astra-CPS1-v0.7-public.zip)** · [3DSX update](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/AstraCPS1.3dsx) · [Optional CIA · hardware test pending](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/AstraCPS1.cia) · [All releases](https://github.com/SerialZ61/Astra-CPS1/releases) · [Français](LISEZ-MOI.md)
+**[Download v0.7 · SD-ready ZIP](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/Astra-CPS1-v0.7-public.zip)** · [3DSX update](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/AstraCPS1.3dsx) · [Optional HOME Menu CIA · r2](https://github.com/SerialZ61/Astra-CPS1/releases/download/v0.7/AstraCPS1.cia) · [All releases](https://github.com/SerialZ61/Astra-CPS1/releases) · [Français](LISEZ-MOI.md)
+
+![Astra CPS1 HOME Menu banner showing an arcade cabinet](assets/banner.png)
 
 ## Install and play
 
@@ -15,7 +17,7 @@ A native Capcom Play System 1 arcade emulator for the **original Nintendo 3DS**,
 
 **Lower screen (v0.7).** Choose **CONFIG → In-game lower screen → Statistics / Black**, then **Resume game**. Statistics is the default. Black keeps the backlight on and the game running. Your first touch anywhere shows the controls. Lift the stylus and tap again to use a button. Tap **HIDE CONTROLS** to return to black. This choice applies to every game and is saved on the SD.
 
-**Optional HOME Menu edition.** Copy `AstraCPS1.cia` to `/cias/` on the SD. On the console, open **FBI → SD → cias → AstraCPS1.cia → Install CIA**, then return to HOME. Both editions use `/3ds/AstraCPS1/roms/` and `/3ds/AstraCPS1/config/`. The primary build is the Homebrew Launcher 3DSX. SerialZ confirmed the black lower-screen mode with the 3DSX on an original 3DS. The CIA was installed in Azahar and ran Final Fight there. Its first physical Old 3DS test is pending. [Old 3DS checklist and v0.7 test results](docs/v0.7-checklist.md)
+**Optional HOME Menu edition.** Copy `AstraCPS1.cia` to `/cias/` on the SD. On the console, open **FBI → SD → cias → AstraCPS1.cia → Install CIA**, then return to HOME. Both editions use `/3ds/AstraCPS1/roms/` and `/3ds/AstraCPS1/config/`. The primary build is the Homebrew Launcher 3DSX. SerialZ confirmed the black lower-screen mode with the 3DSX on an original 3DS. SerialZ also confirmed that CIA revision 1 starts from HOME on an Old 3DS. Revision 2 adds a silent arcade illustration on the upper screen when the icon is selected. It retains revision 1’s launch logo. The new banner still awaits visual confirmation on hardware. [Old 3DS checklist and v0.7 test results](docs/v0.7-checklist.md)
 
 **Choosing a language.** In the library press **Y** or tap **Francais / English**. During play, open **CONFIG / RÉGLER** and select **Language / Langue**. The selection is saved on the SD and works even when a single ROM starts automatically. A French system starts in French. Other system languages start in English. Cabinet games retain the language of their ROM revision.
 
@@ -27,7 +29,7 @@ The v0.6a test run booted 136 archives for 420 emulated frames each. The catalog
 
 ## Source and build
 
-Install devkitPro's 3DS toolchain with devkitARM, libctru, citro3d, picasso, 3DS zlib, `smdhtool` and `3dsxtool`. Run `make -j4` in the devkitPro shell at the repository root. Windows users can run `.\build.ps1` in PowerShell. The executable and the unstripped ELF appear in `out/`. To build the optional CIA, run `make cia` with makerom on the PATH or set `MAKEROM` to its executable.
+Install devkitPro's 3DS toolchain with devkitARM, libctru, citro3d, picasso, 3DS zlib, `smdhtool` and `3dsxtool`. Run `make -j4` in the devkitPro shell at the repository root. Windows users can run `.\build.ps1` in PowerShell. The executable and the unstripped ELF appear in `out/`. To build the optional CIA, run `make cia` with makerom and bannertool on the PATH, or set `MAKEROM` and `BANNERTOOL` to their executables. The source tag for the banner edition is `v0.7-cia-r2`.
 
 | Directory | What you will find |
 |---|---|
